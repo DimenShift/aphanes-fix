@@ -22,10 +22,8 @@ jobs:
           set -x
           mkdir -p src out
           unzip -o aphanes-fix.zip -d src
-          echo '=== workflow original do zip ==='
-          cat src/.github/workflows/build-apk.yml 2>/dev/null || true
-          echo '=== pubspec ==='
-          cat src/pubspec.yaml
+          sed -i -E 's/gradle-[0-9]+(\.[0-9]+)*-(all|bin)\.zip/gradle-9.3.1-all.zip/' src/android/gradle/wrapper/gradle-wrapper.properties
+          cat src/android/gradle/wrapper/gradle-wrapper.properties
           flutter --version
           cd src
           flutter pub get
